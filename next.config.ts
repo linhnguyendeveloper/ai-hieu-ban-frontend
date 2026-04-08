@@ -1,7 +1,23 @@
 import type { NextConfig } from "next";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  allowedDevOrigins: ["yetta-clodhopping-exigently.ngrok-free.dev"],
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "api.dicebear.com" },
+      { protocol: "https", hostname: "lh3.googleusercontent.com" },
+    ],
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: `${API_URL}/api/v1/:path*`,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
