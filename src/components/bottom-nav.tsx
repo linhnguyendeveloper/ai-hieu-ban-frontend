@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, MessageCircle, PlusCircle, Crown, User } from "lucide-react";
+import { Home, PlusCircle, Crown, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { href: "/", label: "Trang chủ", icon: Home },
-  { href: "/tro-chuyen/1", label: "Trò chuyện", icon: MessageCircle },
   { href: "/tao-nhan-vat", label: "Tạo mới", icon: PlusCircle },
   { href: "/goi-dich-vu", label: "Gói dịch vụ", icon: Crown },
   { href: "/ho-so", label: "Hồ sơ", icon: User },

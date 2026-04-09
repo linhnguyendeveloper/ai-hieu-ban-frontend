@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Sparkles, Upload, X, Loader2, MessageCircle } from "lucide-react";
@@ -11,11 +11,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useCreateCharacter, type Character } from "@/lib/hooks/use-api";
+import { useAuthStore } from "@/stores/auth-store";
 
 type Step = "form" | "creating" | "result";
 
 export default function TaoNhanVatPage() {
   const router = useRouter();
+  const { user, isLoading: authLoading } = useAuthStore();
   const [step, setStep] = useState<Step>("form");
   const [name, setName] = useState("");
   const [gender, setGender] = useState<"male" | "female">("female");
@@ -26,6 +28,21 @@ export default function TaoNhanVatPage() {
   const [createdCharacter, setCreatedCharacter] = useState<Character | null>(null);
 
   const createCharacter = useCreateCharacter();
+
+  // Auth gate: redirect unauthenticated users to login
+  useEffect(() => {
+    if (!authLoading && !user) {
+      router.replace("/dang-nhap?redirect=/tao-nhan-vat");
+    }
+  }, [user, authLoading, router]);
+
+  if (authLoading || !user) {
+    return (
+      <div className="flex items-center justify-center h-screen text-sm text-muted-foreground">
+        Đang tải...
+      </div>
+    );
+  }
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

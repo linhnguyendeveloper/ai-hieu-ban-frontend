@@ -1,21 +1,37 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuthStore } from "@/stores/auth-store";
 import { API_URL_RAW } from "@/lib/api-client";
 
 export default function DangNhapPage() {
+  return (
+    <Suspense fallback={<div className="flex items-center justify-center h-screen text-sm text-muted-foreground">Đang tải...</div>}>
+      <DangNhapContent />
+    </Suspense>
+  );
+}
+
+function DangNhapContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { user, isLoading } = useAuthStore();
+  const redirectTo = searchParams.get("redirect") || "/";
 
   useEffect(() => {
     if (!isLoading && user) {
-      router.replace("/");
+      router.replace(redirectTo);
     }
-  }, [user, isLoading, router]);
+  }, [user, isLoading, router, redirectTo]);
+
+  // Pass redirect path to Google OAuth so backend can redirect back after login
+  const googleAuthUrl = redirectTo !== "/"
+    ? `${API_URL_RAW}/api/v1/auth/google?redirect=${encodeURIComponent(redirectTo)}`
+    : `${API_URL_RAW}/api/v1/auth/google`;
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-primary/5 via-background to-accent/5">
@@ -27,7 +43,7 @@ export default function DangNhapPage() {
             Đăng nhập để bắt đầu trò chuyện với nhân vật AI
           </p>
 
-          <a href={`${API_URL_RAW}/api/v1/auth/google`}>
+          <a href={googleAuthUrl}>
             <Button variant="outline" size="lg" className="w-full rounded-xl gap-3">
               <svg className="h-5 w-5" viewBox="0 0 24 24">
                 <path

@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { PricingCard } from "@/components/pricing-card";
 import { useAuthStore } from "@/stores/auth-store";
@@ -16,6 +16,7 @@ export default function GoiDichVuPage() {
 }
 
 function GoiDichVuContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const { user, fetchUser } = useAuthStore();
   const [isCheckingOut, setIsCheckingOut] = useState(false);
@@ -38,7 +39,7 @@ function GoiDichVuContent() {
 
   const handleUpgrade = async () => {
     if (!user) {
-      toast.error("Vui lòng đăng nhập trước");
+      router.push("/dang-nhap?redirect=/goi-dich-vu");
       return;
     }
 
@@ -95,7 +96,7 @@ function GoiDichVuContent() {
 
         <PricingCard
           name="Premium"
-          price="2.000₫"
+          price="79.000₫"
           period="tháng"
           features={[
             { text: "Không giới hạn tin nhắn", included: true },

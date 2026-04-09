@@ -62,7 +62,7 @@ function HomeContent() {
           </p>
           <div className="flex gap-3 justify-center">
             {user ? (
-              <Button render={<Link href="/tro-chuyen/1" />} size="lg" className="rounded-xl text-base">
+              <Button render={<Link href="#nhan-vat" />} size="lg" className="rounded-xl text-base">
                 Bắt đầu trò chuyện
               </Button>
             ) : (
@@ -75,7 +75,7 @@ function HomeContent() {
       </section>
 
       {/* Featured Characters */}
-      <section className="max-w-6xl mx-auto px-4 py-12">
+      <section id="nhan-vat" className="max-w-6xl mx-auto px-4 py-12">
         <div className="flex items-center gap-2 mb-6">
           <Sparkles className="h-5 w-5 text-yellow-500" />
           <h2 className="text-2xl font-bold">Nhân vật nổi bật</h2>
