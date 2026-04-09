@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:remote": "NEXT_PUBLIC_API_URL=https://ai-hieu-ban-backend-production-4bb3.up.railway.app next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

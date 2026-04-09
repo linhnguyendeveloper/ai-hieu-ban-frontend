@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Hieu Ban — Frontend
 
-## Getting Started
+Next.js 16 + React 19 + Tailwind CSS v4 frontend cho AI Hieu Ban platform.
 
-First, run the development server:
+## Yeu cau
+
+- Node.js >= 18
+- npm
+- Backend API dang chay (local hoac deployed)
+
+## Cai dat
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # sua gia tri neu can
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Moi truong (Environments)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Moi truong | Lenh | API Backend | Muc dich |
+|------------|------|-------------|----------|
+| **Local** | `npm run dev` | `localhost:3001` (via rewrite) | FE + BE chay tren may |
+| **Dev** | `npm run dev:remote` | Railway deployed BE | FE local, BE deployed |
+| **Prod** | Vercel auto | Railway deployed BE | Production |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Local (mac dinh)
 
-## Learn More
+FE ket noi toi BE local qua Next.js rewrites. Can chay BE truoc.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# Terminal 1 — Backend (trong thu muc backend)
+cd ../ai-hieu-ban-backend
+npm run dev:local
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Terminal 2 — Frontend
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Mo `http://localhost:3000`
 
-## Deploy on Vercel
+### Dev (FE local + BE deployed)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+FE chay tren may, goi API toi BE tren Railway.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev:remote
+```
+
+### Prod (Vercel)
+
+Vercel tu dong dung `NEXT_PUBLIC_API_URL` tu Vercel env vars.
+Set trong Vercel dashboard: `NEXT_PUBLIC_API_URL=https://ai-hieu-ban-backend-production-4bb3.up.railway.app`
+
+## Scripts
+
+| Lenh | Muc dich |
+|------|----------|
+| `npm run dev` | Chay local (FE → localhost:3001) |
+| `npm run dev:remote` | Chay local (FE → deployed BE) |
+| `npm run build` | Build production |
+| `npm run start` | Start production server |
+| `npm run lint` | Kiem tra ESLint |
+
+## Cau truc
+
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── layout.tsx          # Root layout (font, sidebar, nav)
+│   ├── page.tsx            # Trang chu — gallery nhan vat
+│   ├── dang-nhap/          # Dang nhap (Google OAuth)
+│   ├── goi-dich-vu/        # Bang gia (Free/Premium)
+│   ├── ho-so/              # Trang ca nhan
+│   ├── tao-nhan-vat/       # Tao nhan vat moi
+│   └── tro-chuyen/[id]/    # Chat voi nhan vat
+├── components/
+│   ├── auth-initializer.tsx
+│   ├── bottom-nav.tsx      # Mobile navigation
+│   ├── sidebar-nav.tsx     # Desktop sidebar
+│   ├── character-card.tsx  # Card nhan vat
+│   ├── chat-bubble.tsx     # Bong chat tin nhan
+│   ├── chat-input.tsx      # Input gui tin nhan
+│   ├── pricing-card.tsx    # Card goi dich vu
+│   ├── query-provider.tsx  # TanStack Query
+│   └── ui/                 # shadcn/ui components
+├── lib/
+│   ├── api-client.ts       # Fetch API wrapper
+│   ├── utils.ts            # cn() utility
+│   └── hooks/
+│       └── use-api.ts      # TanStack Query hooks
+└── stores/
+    └── auth-store.ts       # Zustand auth state
+```
+
+## Cac trang (Routes)
+
+| Route | Mo ta |
+|-------|-------|
+| `/` | Trang chu — gallery nhan vat, loc theo gioi tinh |
+| `/dang-nhap` | Dang nhap bang Google |
+| `/goi-dich-vu` | Bang gia Free / Premium |
+| `/ho-so` | Thong tin ca nhan, lich su thanh toan |
+| `/tao-nhan-vat` | Tao nhan vat (3 buoc) |
+| `/tro-chuyen/:id` | Chat voi nhan vat |
